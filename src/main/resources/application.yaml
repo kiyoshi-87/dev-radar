@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: dev-radar
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dev_radar_jobs?options=-c TimeZone=Asia/Kolkata
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
