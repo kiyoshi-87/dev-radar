@@ -7,10 +7,9 @@ import java.util.List;
 
 @UtilityClass
 public class GreenhouseBoardConstants {
-    public static final String GREENHOUSE_JOBS_ENDPOINT =
-            "https://boards-api.greenhouse.io/v1/boards/{board}/jobs"; // todo: switch to env
+    public static final String GREENHOUSE_JOBS_ENDPOINT = "https://boards-api.greenhouse.io/v1/boards/{board}/jobs";
 
-    public final List<GreenhouseBoardDto> GREENHOUSE_BOARDS = List.of(
+    public static final List<GreenhouseBoardDto> GREENHOUSE_BOARDS = List.of(
             GreenhouseBoardDto.builder()
                     .companyName("Stripe")
                     .boardToken("stripe")

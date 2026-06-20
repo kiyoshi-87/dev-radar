@@ -1,8 +1,0 @@
-job:
-  greenhouse:
-    companies:
-      Stripe: stripe
-      Airbnb: airbnb
-      Databricks: databricks
-      Figma: figma
-      Robinhood: robinhood
