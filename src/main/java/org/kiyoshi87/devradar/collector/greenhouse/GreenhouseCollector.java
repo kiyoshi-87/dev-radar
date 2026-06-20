@@ -11,7 +11,6 @@ import org.kiyoshi87.devradar.job.dto.JobSource;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import static org.kiyoshi87.devradar.collector.greenhouse.constants.GreenhouseBoardConstants.GREENHOUSE_BOARDS;
@@ -48,6 +47,8 @@ public class GreenhouseCollector
                 log.error("Failed to process board {}", board.boardToken(), e);
             }
         }
+
+        log.info("[GREENHOUSE] Collection completed");
 
         return collectedJobs;
     }

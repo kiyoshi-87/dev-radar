@@ -27,6 +27,20 @@ public class GlobalExceptionHandler {
                 );
     }
 
+    @ExceptionHandler(InterruptedException.class)
+    public ResponseEntity<ApiErrorResponseDto> handleInterruptedException(InterruptedException ex) {
+        log.error("Interrupted exception", ex);
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(
+                        ApiErrorResponseDto.builder()
+                                .code(ErrorCode.DISCORD_BEAN_SERVICE_ERROR.getCode())
+                                .message(ErrorCode.DISCORD_BEAN_SERVICE_ERROR.getMessage())
+                                .timestamp(Instant.now())
+                                .build()
+                );
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponseDto> handleUnexpectedException(Exception ex) {
         log.error("Unexpected exception", ex);

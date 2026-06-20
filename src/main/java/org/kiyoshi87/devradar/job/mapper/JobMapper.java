@@ -1,6 +1,7 @@
 package org.kiyoshi87.devradar.job.mapper;
 
 import org.kiyoshi87.devradar.job.dto.CollectedJobsDto;
+import org.kiyoshi87.devradar.job.dto.JobSource;
 import org.kiyoshi87.devradar.job.entity.JobEntity;
 import org.springframework.stereotype.Component;
 
@@ -13,7 +14,7 @@ public class JobMapper {
                 .company(collectedJob.company())
                 .location(collectedJob.location())
                 .url(collectedJob.url())
-                .source(collectedJob.source())
+                .source(collectedJob.source() != null ? collectedJob.source() : JobSource.UNKNOWN)
                 .externalId(collectedJob.externalId())
                 .postedAt(collectedJob.postedAt())
                 .postedToDiscord(false)

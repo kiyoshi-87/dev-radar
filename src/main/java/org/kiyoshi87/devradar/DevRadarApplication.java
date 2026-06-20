@@ -1,13 +1,16 @@
 package org.kiyoshi87.devradar;
 
+import org.kiyoshi87.devradar.discord.DiscordProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 import java.util.TimeZone;
 
 @SpringBootApplication
 @EnableJpaAuditing
+@EnableConfigurationProperties(DiscordProperties.class)
 public class DevRadarApplication {
 
     static {

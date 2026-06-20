@@ -2,10 +2,14 @@ spring:
   application:
     name: dev-radar
   datasource:
-    url: jdbc:postgresql://localhost:5432/dev_radar_jobs?options=-c TimeZone=Asia/Kolkata
-    username: postgres
-    password: postgres
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
 
   jpa:
     hibernate:
       ddl-auto: validate
+
+discord:
+  token: ${DISCORD_BOT_TOKEN}
+  channel-id: ${DISCORD_CHANNEL_ID}

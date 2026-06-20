@@ -10,7 +10,7 @@
     </parent>
     <groupId>org.kiyoshi87</groupId>
     <artifactId>dev-radar</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>dev-radar</name>
     <description>dev-radar</description>
     <url/>
@@ -28,6 +28,8 @@
     </scm>
     <properties>
         <java.version>21</java.version>
+        <jda.version>6.4.2</jda.version>
+        <flyway.version>12.8.0</flyway.version>
     </properties>
     <dependencies>
         <dependency>
@@ -65,20 +67,20 @@
         <dependency>
             <groupId>net.dv8tion</groupId>
             <artifactId>JDA</artifactId>
-            <version>6.4.2</version>
+            <version>${jda.version}</version>
         </dependency>
 
         <!-- Flyway -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
-            <version>12.8.0</version>
+            <version>${flyway.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
-            <version>12.8.0</version>
+            <version>${flyway.version}</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>
