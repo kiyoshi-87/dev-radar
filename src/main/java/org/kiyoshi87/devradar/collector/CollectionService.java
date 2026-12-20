@@ -14,6 +14,7 @@ import org.kiyoshi87.devradar.notification.NotificationResult;
 import org.kiyoshi87.devradar.notification.filter.JobNotificationFilter;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -101,10 +102,13 @@ public class CollectionService {
 
         if (!result.succeededIds().isEmpty()) {
             Set<Long> succeededIds = Set.copyOf(result.succeededIds());
-            List<JobEntity> postedJobs = savedJobs.stream()
-                    .filter(job -> job.getId() != null && succeededIds.contains(job.getId()))
-                    .peek(job -> job.setPostedToDiscord(true))
-                    .toList();
+            List<JobEntity> postedJobs = new ArrayList<>();
+            for (JobEntity job : savedJobs) {
+                if (job.getId() != null && succeededIds.contains(job.getId())) {
+                    job.setPostedToDiscord(true);
+                    postedJobs.add(job);
+                }
+            }
 
             if (!postedJobs.isEmpty()) {
                 jobRepository.saveAll(postedJobs);

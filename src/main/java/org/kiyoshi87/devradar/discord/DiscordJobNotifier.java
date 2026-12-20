@@ -52,10 +52,10 @@ public class DiscordJobNotifier implements JobNotifier {
         Map<Long, String> failures = new LinkedHashMap<>();
 
         for (JobNotification job : jobs) {
-            MessageEmbed embed = buildJobEmbed(job);
             CompletableFuture<?> future = null;
 
             try {
+                MessageEmbed embed = buildJobEmbed(job);
                 future = channel.sendMessageEmbeds(embed).submit();
                 future.get(SEND_TIMEOUT_SECONDS, TimeUnit.SECONDS);
                 succeededIds.add(job.id());
@@ -71,13 +71,10 @@ public class DiscordJobNotifier implements JobNotifier {
                 }
                 failures.put(job.id(), "Timed out after " + SEND_TIMEOUT_SECONDS + "s");
                 log.error("[DISCORD] Timed out sending embed for job {}", job.id(), e);
-            } catch (ExecutionException e) {
-                Throwable cause = e.getCause() != null ? e.getCause() : e;
+            } catch (ExecutionException | RuntimeException e) {
+                Throwable cause = e instanceof ExecutionException && e.getCause() != null ? e.getCause() : e;
                 failures.put(job.id(), errorReason(cause));
                 log.error("[DISCORD] Failed to send embed for job {}", job.id(), cause);
-            } catch (RuntimeException e) {
-                failures.put(job.id(), errorReason(e));
-                log.error("[DISCORD] Failed to send embed for job {}", job.id(), e);
             }
         }
 

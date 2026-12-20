@@ -183,6 +183,32 @@ class DiscordJobNotifierTest {
     }
 
     @Test
+    void shouldRecordFailureAndContinueBatchWhenBuildJobEmbedThrows() {
+        JobNotification invalidJob = JobNotification.builder()
+                .id(1L)
+                .title("Software Engineer 1")
+                .company("Acme Corp")
+                .location("Remote")
+                .url("not-a-valid-url")
+                .source(JobSource.GREENHOUSE)
+                .postedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .build();
+        JobNotification validJob = job(2L, JobSource.GREENHOUSE);
+
+        when(jda.getTextChannelById(CHANNEL_ID)).thenReturn(textChannel);
+        when(textChannel.sendMessageEmbeds(any(MessageEmbed.class))).thenReturn(messageCreateAction);
+        when(messageCreateAction.submit()).thenReturn(CompletableFuture.completedFuture(message));
+
+        NotificationResult result = notifier.notifyJobs(List.of(invalidJob, validJob));
+
+        ArgumentCaptor<MessageEmbed> embedCaptor = ArgumentCaptor.forClass(MessageEmbed.class);
+        verify(textChannel, times(1)).sendMessageEmbeds(embedCaptor.capture());
+        assertThat(embedCaptor.getValue().getUrl()).isEqualTo("https://example.com/jobs/2");
+        assertThat(result.succeededIds()).containsExactly(2L);
+        assertThat(result.failures()).containsKey(1L);
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     void shouldRecordTimeoutAndContinueRemainingJobs() throws Exception {
         JobNotification first = job(1L, JobSource.GREENHOUSE);
