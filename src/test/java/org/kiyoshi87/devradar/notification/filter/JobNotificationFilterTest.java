@@ -1,7 +1,7 @@
 package org.kiyoshi87.devradar.notification.filter;
 
 import org.junit.jupiter.api.Test;
-import org.kiyoshi87.devradar.discord.model.JobNotificationDto;
+import org.kiyoshi87.devradar.notification.JobNotification;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,7 +9,7 @@ class JobNotificationFilterTest {
 
     @Test
     void shouldReturnTrueWhenTitleContainsEngineeringKeyword() {
-        JobNotificationDto job = JobNotificationDto.builder()
+        JobNotification job = JobNotification.builder()
                 .title("Senior Backend Engineer")
                 .build();
 
@@ -18,7 +18,7 @@ class JobNotificationFilterTest {
 
     @Test
     void shouldReturnFalseWhenTitleDoesNotContainEngineeringKeyword() {
-        JobNotificationDto job = JobNotificationDto.builder()
+        JobNotification job = JobNotification.builder()
                 .title("Product Manager")
                 .build();
 
@@ -27,7 +27,7 @@ class JobNotificationFilterTest {
 
     @Test
     void shouldReturnFalseWhenTitleIsNull() {
-        JobNotificationDto job = JobNotificationDto.builder()
+        JobNotification job = JobNotification.builder()
                 .title(null)
                 .build();
 
