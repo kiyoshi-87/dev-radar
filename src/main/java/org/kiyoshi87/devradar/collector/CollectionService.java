@@ -3,17 +3,18 @@ package org.kiyoshi87.devradar.collector;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.kiyoshi87.devradar.discord.model.JobNotificationDto;
 import org.kiyoshi87.devradar.job.dto.CollectedJobsDto;
 import org.kiyoshi87.devradar.job.dto.JobSource;
 import org.kiyoshi87.devradar.job.entity.JobEntity;
 import org.kiyoshi87.devradar.job.mapper.JobMapper;
 import org.kiyoshi87.devradar.job.repository.JobRepository;
-import org.kiyoshi87.devradar.notification.NotificationService;
+import org.kiyoshi87.devradar.notification.JobNotification;
+import org.kiyoshi87.devradar.notification.JobNotifier;
+import org.kiyoshi87.devradar.notification.NotificationResult;
 import org.kiyoshi87.devradar.notification.filter.JobNotificationFilter;
-import org.kiyoshi87.devradar.notification.mapper.NotificationMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -29,8 +30,7 @@ public class CollectionService {
     private final List<JobCollector> jobCollectors;
     private final JobRepository jobRepository;
     private final JobMapper jobMapper;
-    private final NotificationService notificationService;
-    private final NotificationMapper notificationMapper;
+    private final JobNotifier jobNotifier;
 
     @Transactional
     public void collectJobs() {
@@ -85,11 +85,34 @@ public class CollectionService {
 
         List<JobEntity> savedJobs = jobRepository.saveAll(jobEntities);
 
-        List<JobNotificationDto> jobNotifications = notificationMapper.toJobNotificationDto(savedJobs)
-                .stream()
+        List<JobNotification> jobNotifications = savedJobs.stream()
+                .map(JobNotification::from)
                 .filter(JobNotificationFilter::isSdeJob)
                 .toList();
 
-        notificationService.notifyJobs(jobNotifications);
+        if (jobNotifications.isEmpty()) {
+            log.info("[{}] No matching SDE jobs to notify", source);
+            return;
+        }
+
+        NotificationResult result = jobNotifier.notifyJobs(jobNotifications);
+
+        result.failures().forEach((jobId, reason) ->
+                log.error("[{}] Failed to notify job {}: {}", source, jobId, reason));
+
+        if (!result.succeededIds().isEmpty()) {
+            Set<Long> succeededIds = Set.copyOf(result.succeededIds());
+            List<JobEntity> postedJobs = new ArrayList<>();
+            for (JobEntity job : savedJobs) {
+                if (job.getId() != null && succeededIds.contains(job.getId())) {
+                    job.setPostedToDiscord(true);
+                    postedJobs.add(job);
+                }
+            }
+
+            if (!postedJobs.isEmpty()) {
+                jobRepository.saveAll(postedJobs);
+            }
+        }
     }
 }
