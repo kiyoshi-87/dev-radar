@@ -18,7 +18,7 @@ public class JobNotificationFilter {
         }
 
         String normalizedTitle = title.toLowerCase(Locale.ROOT);
-        for (int i = 0; i < ENGINEERING_KEYWORDS.size() - 1; i++) {
+        for (int i = 0; i < ENGINEERING_KEYWORDS.size(); i++) {
             String keyword = ENGINEERING_KEYWORDS.get(i).toLowerCase(Locale.ROOT);
             if (normalizedTitle.contains(keyword)) {
                 return true;
