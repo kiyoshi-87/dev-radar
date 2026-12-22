@@ -4,6 +4,8 @@ import io.micrometer.common.util.StringUtils;
 import lombok.experimental.UtilityClass;
 import org.kiyoshi87.devradar.notification.JobNotification;
 
+import java.util.Locale;
+
 import static org.kiyoshi87.devradar.job.constants.JobRolesKeywordConstants.ENGINEERING_KEYWORDS;
 
 @UtilityClass
@@ -16,8 +18,7 @@ public class JobNotificationFilter {
         }
 
         return ENGINEERING_KEYWORDS.stream()
-                .map(String::toLowerCase)
-                .anyMatch(title.toLowerCase()::contains);
+                .anyMatch(keyword -> containsIgnoreCase(title, keyword));
     }
 
     // NOTE: for future use case
@@ -28,6 +29,10 @@ public class JobNotificationFilter {
             return false;
         }
 
-        return jobLocation.toLowerCase().contains(location.toLowerCase());
+        return containsIgnoreCase(jobLocation, location);
+    }
+
+    private static boolean containsIgnoreCase(String value, String keyword) {
+        return value.toLowerCase(Locale.ROOT).contains(keyword.toLowerCase(Locale.ROOT));
     }
 }
