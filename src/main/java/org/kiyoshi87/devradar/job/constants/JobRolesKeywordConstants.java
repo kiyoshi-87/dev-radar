@@ -30,7 +30,6 @@ public class JobRolesKeywordConstants {
             FULL_STACK_ROLE,
             FULLSTACK_ROLE,
             PLATFORM_ROLE,
-            DEVOPS_ROLE,
             JAVA_ROLE,
             SPRING_ROLE,
             SDE_ROLE
