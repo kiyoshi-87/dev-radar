@@ -28,6 +28,6 @@ public class JobNotificationFilter {
             return false;
         }
 
-        return jobLocation.toLowerCase().equals(location.toLowerCase());
+        return jobLocation.toLowerCase().contains(location.toLowerCase());
     }
 }
